@@ -88,6 +88,9 @@ summary:focus-visible,
   outline: 2px solid #179fff;
   outline-offset: 3px;
 }
+.pointing :focus-visible {
+  outline: none;
+}
 a:hover {
   color: white;
 }
