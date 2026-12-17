@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0b" />
+    <meta
+      name="description"
+      content="SAFARI uses functional regions to decide where to search next and when to take a closer look. AAAI 2027."
+    />
+    <link rel="canonical" href="https://kaibooo.github.io/SAFARI/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kaibooo.github.io/SAFARI/" />
+    <meta property="og:title" content="SAFARI: Target-Adaptive Search over Functional Regions" />
+    <meta property="og:description" content="Zero-shot object navigation that rules out unlikely places and takes a closer look at likely ones. AAAI 2027." />
+    <meta property="og:image" content="https://kaibooo.github.io/SAFARI/media/share.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>SAFARI — Target-Adaptive Search over Functional Regions</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181819'/%3E%3Cpath d='M22 10C22 4 9 4 9 11S23 14 23 21S9 28 9 21' fill='none' stroke='white' stroke-width='3.3'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- The first picture needs these three. Everything else follows it. -->
+    <link rel="preload" as="script" href="go2.js" />
+    <link rel="preload" as="script" href="bed/rough.js" />
+    <link rel="preload" as="script" href="bed/sight.js" />
+    <script src="episodes.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+      <symbol id="paper-icon" viewBox="0 0 24 24"><path d="M5 2.7h9l5 5v13.6H5zM14 3v5h5" /></symbol>
+      <symbol id="code-icon" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6" /></symbol>
+      <symbol id="play-icon" viewBox="0 0 24 24">
+        <path d="M6 4v16l13-8z" stroke="none" fill="currentColor" />
+      </symbol>
+      <symbol id="pause-icon" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="3.5" /></symbol>
+      <symbol id="quote-icon" viewBox="0 0 24 24"><path d="M3 8h6v5q0 4-4 4m9-9h6v5q0 4-4 4" /></symbol>
+      <symbol id="cube-icon" viewBox="0 0 24 24">
+        <path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10" />
+      </symbol>
+      <symbol id="copy-icon" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M5 16H3V3h13v2" />
+      </symbol>
+      <symbol id="close-icon" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></symbol>
+      <symbol id="expand-icon" viewBox="0 0 24 24">
+        <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" />
+      </symbol>
+      <symbol id="next-icon" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" /></symbol>
+      <symbol id="add-icon" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></symbol>
+      <symbol id="sub-icon" viewBox="0 0 24 24"><path d="M4 12h16" /></symbol>
+      <symbol id="dining-icon" viewBox="0 0 24 24">
+        <path d="M5 3v5a3 3 0 0 0 6 0V3M8 3v18M18 21v-7h-3c0-6 1-9.500 3-11z" />
+      </symbol>
+      <symbol id="cooking-icon" viewBox="0 0 24 24">
+        <path d="M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6.500q-1.200-1.200 0-2.500m6 2.500q-1.200-1.200 0-2.500" />
+      </symbol>
+      <symbol id="resting-icon" viewBox="0 0 24 24">
+        <path
+          d="M6 11V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2m14-2v2"
+        />
+      </symbol>
+      <symbol id="entertaining-icon" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="12" rx="2" />
+        <path d="M8 20.500h8" />
+      </symbol>
+      <symbol id="sleeping-icon" viewBox="0 0 24 24">
+        <path d="M3 19v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5M3 16.500h18M5.500 12V7.500a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2V12M9 12V9.500h6V12" />
+      </symbol>
+      <symbol id="hygiene-icon" viewBox="0 0 24 24">
+        <path d="M12 3c4 4.500 6 7.500 6 10.500a6 6 0 0 1-12 0C6 10.500 8 7.500 12 3z" />
+      </symbol>
+      <symbol id="dressing-icon" viewBox="0 0 24 24">
+        <path d="M9.500 6.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .700-1 1.500v.700l8.600 5.300c1 .700.600 2.200-.600 2.200H4c-1.200 0-1.600-1.500-.600-2.200L12 11" />
+      </symbol>
+      <symbol id="reading-icon" viewBox="0 0 24 24">
+        <path d="M12 6.500C9.500 4.800 6.500 4.500 3 5v13.500c3.500-.500 6.500-.200 9 1.500 2.500-1.700 5.500-2 9-1.500V5c-3.500-.500-6.500-.200-9 1.500zm0 0V20" />
+      </symbol>
+      <symbol id="storage-icon" viewBox="0 0 24 24">
+        <path d="M4 8.500h16V19a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 19zM3 4.500h18v4H3zM9.500 12.500h5" />
+      </symbol>
+    </svg>
+    <a class="skip" href="#sim">Skip to the simulation</a>
+    <nav aria-label="Primary">
+      <div class="wrap bar">
+        <a class="brand" href="#top">SAFARI</a>
+        <div id="navlinks">
+          <a href="#film" class="deep">Film</a><a href="#sim" class="deep">Simulation</a><a href="#stack">Stack</a
+          ><a href="#gallery">Gallery</a><a href="#method">Method</a><a href="#go2">Go2</a
+          ><a href="#results">Results</a><a href="#video">Video</a>
+        </div>
+        <a class="paper" href="https://arxiv.org/abs/2612.18237" target="_blank" rel="noopener">Paper</a>
+        <button
+          id="menu"
+          class="circle"
+          aria-label="Open the menu"
+          aria-controls="navlinks"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24"><path d="M3 8h18" /><path d="M3 16h18" /></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="take">
+      <span id="top" class="mark"></span><span id="film" class="mark"></span
+      ><span id="sim" class="mark"></span>
+      <div class="stage opening" id="stage">
+        <div
+          id="world"
+          tabindex="-1"
+          role="group"
+          aria-label="3D scene. Drag to orbit, scroll to zoom, Home to reset. Space plays or pauses. Arrow keys step through the recording."
+        ></div>
+        <div id="tags" aria-hidden="true"></div>
+        <header>
+          <div class="intro">
+            <p class="venue">Zero-Shot Object Navigation · AAAI 2027</p>
+            <h1>Target-Adaptive Search<br />over Functional Regions</h1>
+            <div class="links">
+              <a href="https://arxiv.org/abs/2612.18237" target="_blank" rel="noopener"
+                ><svg><use href="#paper-icon" /></svg>Paper</a
+              >
+              <a href="https://github.com/Kaibooo/SAFARI" target="_blank" rel="noopener"
+                ><svg><use href="#code-icon" /></svg>Code<small>Soon</small></a
+              >
+              <button id="play-film">
+                <svg><use href="#play-icon" /></svg>Play the search
+              </button>
+              <a href="#sim" class="deep"
+                ><svg><use href="#cube-icon" /></svg>Explore in 3D</a
+              >
+              <a href="#cite"
+                ><svg><use href="#quote-icon" /></svg>BibTeX</a
+              >
+            </div>
+            <p class="authors">
+              <span>Kaibo Jin<sup>1*</sup></span> <span>Yun Pei<sup>2*</sup></span>
+              <span>Minghang Zhu<sup>1*</sup></span> <span>Yuxin Guo<sup>1</sup></span>
+              <span>Qibin Hu<sup>2</sup></span> <span>Minglin Chen<sup>2</sup></span>
+              <span>Sheng Ao<sup>1†</sup></span>
+            </p>
+            <p class="places">
+              <span><sup>1</sup>Xiamen University</span> <span><sup>2</sup>Sun Yat-sen University</span>
+              <span><sup>*</sup>Equal contribution</span> <span><sup>†</sup>Corresponding author</span>
+            </p>
+          </div>
+          <div class="wrap rail">
+            <span class="tag"><i></i>Recorded in Habitat simulation</span>
+            <a href="#film" class="scroll" aria-label="Scroll into the search"></a>
+          </div>
+        </header>
+        <div id="lines"></div>
+        <figure id="witness">
+          <span class="frame"
+            ><canvas id="witness-rgb" role="img" aria-label="What the robot's camera recorded at this step"></canvas
+          ></span>
+          <figcaption>Robot camera<output id="witness-step"></output></figcaption>
+        </figure>
+        <div id="verdict">
+          <img id="verdict-image" alt="Snapshot of the region with numbered objects, as sent to the model" />
+          <div>
+            <strong id="verdict-label"></strong>
+            <p id="verdict-text"></p>
+            <small id="verdict-count"></small>
+          </div>
+        </div>
+        <div id="tally">
+          <dl>
+            <div>
+              <dt>216</dt>
+              <dd>steps to a bed</dd>
+            </div>
+            <div>
+              <dt>9</dt>
+              <dd>search decisions</dd>
+            </div>
+            <div>
+              <dt>8</dt>
+              <dd>frontiers ruled out</dd>
+            </div>
+            <div class="other">
+              <dt>500</dt>
+              <dd>steps and no bed without SAFARI</dd>
+            </div>
+          </dl>
+          <small>One selected episode. <a href="#results">See the results</a></small>
+        </div>
+        <div id="cue" inert>
+          <div id="dots" class="glass" role="group" aria-label="Scenes of the film"></div>
+          <button id="cue-play" class="circle glass"></button>
+          <button id="cue-skip" class="pill glass">Skip</button>
+        </div>
+        <div id="loading" role="status" hidden>Loading home…</div>
+        <div id="controls" inert>
+          <div class="topbar">
+            <div id="targets" class="seg glass"></div>
+            <div class="cameras">
+              <div class="seg glass views">
+                <div id="modes" role="group" aria-label="Camera view">
+                  <button aria-pressed="true">3/4</button>
+                  <button aria-pressed="false">Front</button>
+                  <button aria-pressed="false">Side</button>
+                  <button aria-pressed="false">Top</button>
+                </div>
+                <button id="follow" aria-pressed="true" title="Keep the camera centered on Go2">
+                  Follow
+                </button>
+                <button id="plan" aria-pressed="true" title="Show the recorded path, frontiers and decisions">
+                  Plan
+                </button>
+                <button id="reveal" aria-pressed="true" title="Fade surfaces blocking Go2">
+                  See-through
+                </button>
+                <button
+                  id="whole"
+                  aria-pressed="false"
+                  title="Show the whole home, including what the robot never saw"
+                >
+                  Whole home
+                </button>
+              </div>
+              <button class="circle glass zoom" id="plus" aria-label="Zoom in">
+                <svg><use href="#add-icon" /></svg>
+              </button>
+              <button class="circle glass zoom" id="minus" aria-label="Zoom out">
+                <svg><use href="#sub-icon" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="sensors feeds">
+            <button class="frame" data-feed="0">
+              <canvas id="rgb" role="img" aria-label="First-person RGB feed"></canvas><span>Ego camera</span>
+            </button>
+            <button class="frame depth" data-feed="1">
+              <canvas id="depth" role="img" aria-label="Depth feed"></canvas><span>Depth camera</span><small>near 0 m</small
+              ><small>far 5 m</small>
+            </button>
+            <button class="frame" id="inputs" aria-label="View what the model was shown" hidden>
+              <b><i class="photos"></i><span>Region</span></b><b><i class="photos"></i><span>Frontiers</span></b>
+            </button>
+          </div>
+          <div class="column">
+          <div class="decisions glass">
+            <div class="row">
+              <strong>Reasoning</strong
+              ><button class="bare" id="fold" aria-expanded="true" aria-label="Toggle reasoning panel">
+                <svg><use href="#sub-icon" /></svg>
+              </button>
+            </div>
+            <div id="reason"></div>
+          </div>
+          <figure id="overview" class="glass waiting">
+            <canvas></canvas>
+            <canvas role="img" aria-label="The whole home from above, with the path so far, the frontiers and the robot"></canvas>
+            <figcaption>Home map</figcaption>
+          </figure>
+          </div>
+          <div class="scrub glass">
+            <div id="chapters" class="seg" role="group" aria-label="Jump to phase">
+              <button>Map</button><button>Search</button><button>Approach</button>
+            </div>
+            <button class="bare prev" id="prev" aria-label="Previous decision">
+              <svg><use href="#next-icon" /></svg>
+            </button>
+            <div class="seek">
+              <div id="ticks"></div>
+              <input aria-label="Episode step" type="range" min="0" step="1" id="slider" />
+            </div>
+            <button class="bare" id="next" aria-label="Next decision">
+              <svg><use href="#next-icon" /></svg>
+            </button>
+            <output id="step" for="slider"></output>
+            <button class="bare" id="run" aria-label="Play">
+              <svg><use href="#play-icon" /></svg>
+            </button>
+            <button class="bare" id="rate" aria-label="Change playback speed">1×</button>
+          </div>
+          <button id="explore" class="pill glass" aria-pressed="false" title="Let every touch move the camera">
+            <svg><use href="#cube-icon" /></svg>Explore</button>
+          <div class="legend"><span>Frontier</span><span>Ruled out</span><span>Path</span></div>
+          <div class="telemetry">
+            <span id="scene-name"></span><span id="mapped"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <main>
+      <section id="stack" class="wrap stack">
+        <div>
+          <h2>Demo video</h2>
+          <div class="demo">
+            <video
+              loop
+              muted
+              playsinline
+              preload="none"
+              poster="media/demo.webp"
+              src="media/demo.mp4"
+              id="demo"
+            ></video>
+            <div class="tag"><i></i>Find a bed</div>
+            <span class="tag" id="demo-step"></span>
+          </div>
+          <div id="call">
+            <strong></strong>
+            <p></p>
+            <small></small>
+          </div>
+        </div>
+        <div>
+          <h2>Navigation stack</h2>
+          <div class="score">
+            <!-- What each of the three rows works from, beside that row. -->
+            <div class="inputs">
+              <div>
+                <figure class="frame">
+                  <canvas id="stack-rgb" role="img" aria-label="Agent view"></canvas>
+                  <figcaption>RGB · 79°</figcaption>
+                </figure>
+                <figure class="frame depth">
+                  <canvas id="stack-depth" role="img" aria-label="Colorized depth"></canvas>
+                  <figcaption>Depth · 5 m</figcaption>
+                </figure>
+              </div>
+              <div>
+                <figure class="frame">
+                  <div class="photos" id="snapshot"></div>
+                  <figcaption>Region</figcaption>
+                </figure>
+              </div>
+              <div>
+                <span class="goal">Find a bed.</span>
+                <figure class="frame">
+                  <div class="photos" id="openings"></div>
+                  <figcaption>Frontiers</figcaption>
+                </figure>
+              </div>
+              <svg id="wires" aria-hidden="true"></svg>
+            </div>
+            <div id="lanes">
+              <div class="strip" id="ruler"></div>
+              <div class="lane"><i>A</i><strong>Map</strong><span>every step</span><output id="objects"></output></div>
+              <div class="strip" id="prints"></div>
+              <div class="lane">
+                <i>B</i><strong>Name the place</strong><span>when its objects settle</span><output id="names-given"></output>
+              </div>
+              <div class="strip" id="places"></div>
+              <div class="lane">
+                <i>C</i><strong>Rule out frontiers</strong><span>9 decisions</span><output id="ruled"></output>
+              </div>
+              <div class="strip" id="threads"></div>
+              <div class="now"></div>
+            </div>
+          </div>
+          <div class="track-controls">
+            <div class="row">
+              <button id="demo-play" class="circle" aria-label="Play demo">
+                <svg><use href="#play-icon" /></svg>
+              </button>
+              <div class="seg" id="slow">
+                <button aria-pressed="true">1×</button><button aria-pressed="false">¼×</button>
+              </div>
+            </div>
+            <input type="range" id="demo-range" min="0" max="216" value="0" aria-label="Demo step" />
+          </div>
+          <p class="caption">
+            Each thread in C is one opening the robot could explore. A minus sign marks where the model ruled it
+            out. It made nine such decisions in 216 steps.
+          </p>
+        </div>
+      </section>
+      <section class="wrap" id="gallery">
+        <h2>Gallery</h2>
+        <div class="clips" id="clips"></div>
+        <p class="caption">
+          Moments from seven recorded searches in seven homes. All seven found their target and were chosen as
+          examples. The Go2 illustrates the recorded Habitat path. No physical robot was used.
+          <span class="deep">Select a tile to replay that moment in 3D.</span>
+        </p>
+      </section>
+      <div class="light">
+        <section class="wrap" id="method">
+          <div class="row">
+            <h2>How SAFARI searches</h2>
+            <button id="cycle" class="circle" aria-label="Pause method animation">
+              <svg><use href="#pause-icon" /></svg>
+            </button>
+          </div>
+          <div class="workflow">
+            <button>
+              <strong><i>A</i>Track objects</strong
+              ><span class="tile"
+                ><img src="media/observe.jpg" loading="lazy" alt="A bed and a nightstand, outlined" /><small
+                  >RGB-D · Step 19</small
+                ></span
+              >
+            </button>
+            <button>
+              <strong><i>B</i>Name the region</strong
+              ><span class="tile"
+                ><img
+                  src="media/region.jpg"
+                  loading="lazy"
+                  alt="The bedroom from above with the label Sleeping"
+                /><small>Sleeping · Step 30</small></span
+              >
+            </button>
+            <button>
+              <strong><i>C</i>Rule out frontiers</strong
+              ><span class="tile"
+                ><img
+                  src="media/ruled.jpg"
+                  loading="lazy"
+                  alt="Two frontiers in the bedroom marked with a minus sign while the robot heads elsewhere"
+                /><small>Find a toilet · Step 30</small
+                ></span
+              >
+            </button>
+          </div>
+          <div class="description">
+            <p id="explain"></p>
+            <button class="pill deep" id="example">
+              Replay step 30 <svg><use href="#next-icon" /></svg>
+            </button>
+          </div>
+        </section>
+        <section class="wrap" id="maps">
+          <div class="row">
+            <h2>Region–Frontier Reasoning</h2>
+            <div class="seg" id="examples"></div>
+          </div>
+          <div class="atlas">
+            <h3 id="goal"></h3>
+            <div class="board">
+              <canvas id="home"></canvas>
+              <canvas
+                id="marks"
+                role="img"
+                aria-label="The home as a model. Rooms the robot has seen are in color. The path, the frontiers and the named regions are drawn on top."
+              ></canvas>
+              <div id="names" aria-hidden="true"></div>
+            </div>
+            <button class="pill deep" id="map-link">
+              <svg><use href="#cube-icon" /></svg>Replay in 3D
+            </button>
+          </div>
+          <div id="events"></div>
+          <p class="caption">
+            A frontier is the edge between what the robot has seen and what it has not. When a region is
+            unlikely to hold the target, the model rules out the frontiers around it. White rooms are parts of
+            the scan the recorded depth camera had not seen yet. SAFARI never had access to them.
+          </p>
+        </section>
+        <section class="wrap" id="go2">
+          <div class="model-info">
+            <h2>Simulation avatar</h2>
+            <h3>Unitree Go2</h3>
+            <p>
+              The trajectory comes from Habitat. We animate the joints of a Go2 model to show how the agent
+              moves through each room. All experiments ran in simulation.
+            </p>
+            <div id="angles" class="seg" role="group" aria-label="Inspect Go2">
+              <button aria-pressed="true">3/4</button>
+              <button aria-pressed="false">Front</button>
+              <button aria-pressed="false">Side</button>
+              <button aria-pressed="false">Detail</button>
+            </div>
+          </div>
+          <div class="studio">
+            <div
+              id="model"
+              tabindex="0"
+              role="group"
+              aria-label="Unitree Go2. Drag or use the arrow keys to orbit. Scroll to zoom. Home resets the view."
+            ></div>
+            <div class="model-controls">
+              <span>Drag to rotate</span>
+              <button id="walk" aria-pressed="false">Walk</button>
+            </div>
+          </div>
+        </section>
+        <section class="wrap" id="results">
+          <div class="row">
+            <h2>Results</h2>
+            <div class="seg" id="measures" role="group" aria-label="Measure"></div>
+          </div>
+          <div id="scores"></div>
+          <p class="caption">
+            SAFARI and the four strongest prior zero-shot methods on each benchmark, as reported in the paper.
+            SPL weights each success by how direct the path was. † We reproduced ApexNav under the same 1.0 m
+            success distance. The searches shown on this page were recorded with a later reimplementation of
+            SAFARI, separate from the runs behind these numbers.
+          </p>
+          <details>
+            <summary>Compare all methods</summary>
+            <div class="scroller"><table id="table"></table></div>
+            <p>Percent. A dash marks an unreported result. * Reported on Val Seen, so it is not ranked.</p>
+          </details>
+        </section>
+      </div>
+      <section id="video" class="wrap">
+        <h2>Video</h2>
+        <video
+          id="reel"
+          playsinline
+          controls
+          preload="none"
+          poster="media/reel.webp"
+          src="media/reel.mp4"
+          aria-label="One continuous shot through a recorded search, silent"
+        ></video>
+        <p class="caption">
+          The search for a bed in one take, captured from the renderer on this page. One selected Habitat
+          episode, replayed from its recorded poses, depth and decisions. Playback speed varies.
+        </p>
+      </section>
+      <section id="cite" class="wrap">
+        <h2>Cite</h2>
+        <div class="row">
+          <h3>BibTeX</h3>
+          <button class="pill" id="copy">
+            <svg><use href="#copy-icon" /></svg><span>Copy</span>
+          </button>
+        </div>
+        <pre id="bib">
+@inproceedings{jin2027safari,
+  title     = {SAFARI: Target-Adaptive Search over Functional Regions
+               for Zero-Shot Object Navigation},
+  author    = {Jin, Kaibo and Pei, Yun and Zhu, Minghang and Guo, Yuxin
+               and Hu, Qibin and Chen, Minglin and Ao, Sheng},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}</pre>
+        <footer>
+          <div>
+            <a href="https://arxiv.org/abs/2612.18237" target="_blank" rel="noopener">Paper ↗</a
+            ><a href="https://github.com/Kaibooo/SAFARI" target="_blank" rel="noopener">Code (coming soon) ↗</a
+            ><a href="#top">Back to top ↑</a>
+          </div>
+          <p>
+            Simulation imagery derived from the
+            <a href="https://aihabitat.org/datasets/hm3d/">Habitat-Matterport 3D Dataset</a> © Matterport,
+            Inc. under its
+            <a
+              href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data"
+              >academic agreement</a
+            >. Go2 model © Unitree Robotics via
+            <a href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/unitree_go2"
+              >MuJoCo Menagerie</a
+            >. <a href="credits.txt" target="_blank" rel="noopener">Licenses</a>
+          </p>
+        </footer>
+      </section>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <strong id="modal-title"></strong
+        ><button class="circle" aria-label="Close" id="close">
+          <svg><use href="#close-icon" /></svg>
+        </button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+  </body>
+</html>
