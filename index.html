@@ -22,13 +22,35 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23181819'/%3E%3Cpath d='M22 10C22 4 9 4 9 11S23 14 23 21S9 28 9 21' fill='none' stroke='white' stroke-width='3.3'/%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="style.css" />
+    <script>
+      // Without its styles, recordings and code there is no page. When a bad connection drops one, it
+      // is asked for again, after 1, 2, 4, 8 and then every 15 seconds, like the rest in assets.js.
+      function need(kind, link, then, pause = 1) {
+        const tag = Object.assign(document.createElement(kind), link);
+        tag.onload = then;
+        tag.onerror = () => {
+          tag.remove();
+          setTimeout(need, 1000 * pause, kind, link, then, Math.min(2 * pause, 15));
+        };
+        document.head.append(tag);
+      }
+    </script>
+    <style>
+      /* Dark until style.css is there, which then shows the page. */
+      html {
+        background: #0a0a0b;
+      }
+      body {
+        visibility: hidden;
+      }
+    </style>
+    <link rel="stylesheet" href="style.css" onerror="need('link', { rel: 'stylesheet', href: 'style.css' })" />
+    <link rel="preload" as="script" href="episodes.js" />
+    <link rel="preload" as="script" href="app.js" />
     <!-- The first picture needs these three. Everything else follows it. -->
     <link rel="preload" as="script" href="go2.js" />
     <link rel="preload" as="script" href="bed/rough.js" />
     <link rel="preload" as="script" href="bed/sight.js" />
-    <script src="episodes.js" defer></script>
-    <script src="app.js" defer></script>
   </head>
   <body>
     <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -185,7 +207,7 @@
             </div>
             <div class="other">
               <dt>500</dt>
-              <dd>steps and no bed without SAFARI</dd>
+              <dd>steps without SAFARI,<br />no successful stop</dd>
             </div>
           </dl>
           <small>One selected episode. <a href="#results">See the results</a></small>
@@ -567,5 +589,8 @@
       </div>
       <div id="inside"></div>
     </dialog>
+    <script>
+      need('script', { src: 'episodes.js' }, () => need('script', { src: 'app.js' }));
+    </script>
   </body>
 </html>

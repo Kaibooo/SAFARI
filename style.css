@@ -38,6 +38,7 @@ button {
   margin: 0;
 }
 body {
+  visibility: visible;
   background: var(--dark);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -568,6 +569,23 @@ video,
 .frame figcaption,
 .frame span {
   z-index: 1;
+}
+/* The picture of another step, shown until the right one arrives. Rarely long enough to notice. */
+.frame[data-late]::before {
+  content: attr(data-late);
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  margin: auto;
+  width: fit-content;
+  height: fit-content;
+  padding: 4px 9px;
+  border-radius: 99px;
+  background: #000a;
+  color: #fff;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  animation: appear 0.3s 0.4s backwards;
 }
 .track-controls {
   display: grid;
@@ -2759,6 +2777,20 @@ footer p a {
   }
   #cue {
     bottom: 6px;
+  }
+  #tally {
+    top: 54px;
+    transform: none;
+  }
+  #tally dl div {
+    padding: 5px 0 6px;
+  }
+  #tally dt {
+    font-size: 24px;
+  }
+  #tally dd {
+    margin: 2px 0 0;
+    font-size: 12px;
   }
   .feeds {
     top: 108px;
