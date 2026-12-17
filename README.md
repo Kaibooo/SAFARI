@@ -6,6 +6,12 @@ Kaibo Jin\*, Yun Pei\*, Minghang Zhu\*, Yuxin Guo, Qibin Hu, Minglin Chen, Sheng
 
 *\* Equal contribution · † Corresponding author*
 
+**[Project page](https://kaibooo.github.io/SAFARI/)** · **[Paper](https://arxiv.org/abs/2612.18237)** · **[Video](https://kaibooo.github.io/SAFARI/#video)**
+
+[![A robot searches a home for a bed. The rooms light up as it sees them.](https://kaibooo.github.io/SAFARI/media/share.jpg)](https://kaibooo.github.io/SAFARI/)
+
+Follow whole searches in 3D on the project page: what the robot sees, what the model answers, and which frontiers it rules out.
+
 ---
 
 ## Status
