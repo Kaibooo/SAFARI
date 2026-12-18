@@ -3852,9 +3852,13 @@ void main() {
       mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);
   }
 
+  // The recording covers the storey the robot walked on. The others belong to the whole scan only.
+  bool elsewhere(){float h=(point.z-seenLo.z)/seenSpan.z;return h<0.||h>1.;}
+
   // Knowledge has a soft edge: a surface falls away into the dark where the recording ends.
   // The ragged part of that edge only matters around the moment a surface is first seen.
   float known(vec3 n,out float age){
+    if(elsewhere()){age=0.;return full;}
     vec3 sight=texture(seen,(point+n*.045-seenLo)/seenSpan).rgb;
     age=t-sight.x;
     float share=smoothstep(18.,82.,sight.z);
@@ -3880,7 +3884,7 @@ void main() {
     return hash(floor(point/size)+.5);
   }
   void main(){
-    if(point.z>cut)discard;
+    if(point.z>cut||(elsewhere()&&full<=.004))discard;
     vec3 n=normalize(cross(dFdx(point),dFdy(point)));
     // Fade whatever stands between the viewer and the robot.
     vec3 target=(viewMatrix*vec4(center,1.)).xyz;
@@ -3959,7 +3963,7 @@ void main() {
 
     // Naming a region turns its lights on: full colour returns, and one fine line marks how
     // far it reaches. The hue stays in the line and in the faintest wash.
-    if(tint>0.){
+    if(tint>0.&&!elsewhere()){
       vec2 f=(point.xy-floorLo)/floorSpan;
       vec4 r=mix(texture(floors,vec3(f,layer.x)),texture(floors,vec3(f,layer.y)),layer.z);
       vec3 hue=mix(vec3(1.),pow(r.rgb,vec3(1.8)),.62);
