@@ -1252,6 +1252,37 @@ dialog .pill {
   height: var(--stem);
   background: linear-gradient(#fffc, #fff3);
 }
+/* The object the model asked to see again, numbered as in the picture it was shown. */
+.look {
+  --stem: 22px;
+  --hue: #1d1d1f;
+  z-index: 1;
+  background: #fffffff0;
+  color: #1d1d1f;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.look i {
+  font-style: normal;
+  font-size: 13px;
+  font-weight: 650;
+  color: #fff;
+}
+.look.found {
+  --hue: #fff;
+  background: #0071e3;
+  color: #fff;
+}
+.look.found i {
+  color: #0071e3;
+}
+.look.found svg {
+  stroke-width: 2.6;
+  /* The tick is drawn as the outline lands. */
+  stroke-dasharray: 20;
+  stroke-dashoffset: calc(20px * (1 - var(--drawn, 1)));
+}
 .line {
   position: absolute;
   left: var(--edge);
