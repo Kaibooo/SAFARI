@@ -4,7 +4,6 @@ from typing import Any, Optional
 import numpy as np
 import torch
 from PIL import Image
-import cv2
 from ..server_wrapper import ServerMixin, host_model, send_request, str_to_image
 
 

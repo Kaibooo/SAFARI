@@ -245,8 +245,6 @@ def publish_observations(event):
 
     The reset observation is republished under one stamp, and the planner applies it once.
     """
-    global msg_observations, reset_stamp, reset_semantics, fusion_threshold
-    global ros_pub, trigger_pub, confidence_threshold_pub, cld_with_score_pub
     tmp = deepcopy(msg_observations)
     ros_pub.habitat_publish_ros_topic(tmp, ros_time=reset_stamp)
     cld_with_score_pub.publish(reset_semantics)

@@ -1,7 +1,5 @@
 import os
 
-import cv2
-import numpy as np
 from vlm.itm.blip2itm import BLIP2ITMClient
 
 # scripts/eval.sh gives each evaluation worker one replica of the service

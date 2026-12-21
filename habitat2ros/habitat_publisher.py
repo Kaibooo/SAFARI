@@ -2,9 +2,8 @@ import rospy
 from sensor_msgs.msg import Image
 from nav_msgs.msg import Odometry
 from cv_bridge import CvBridge
-from geometry_msgs.msg import Pose, Quaternion, Point, PoseStamped
+from geometry_msgs.msg import Pose, Quaternion, Point
 from tf.transformations import quaternion_from_euler
-from habitat.core.simulator import Observations
 import numpy as np
 from copy import deepcopy
 

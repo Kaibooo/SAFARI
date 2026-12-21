@@ -1,5 +1,4 @@
 from ollama import chat
-from ollama import ChatResponse
 from llm.utils.get_sys_prompt import get_similar_answer_prompt
 
 def ollama_respond(model, prompt):
