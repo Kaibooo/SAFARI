@@ -1,12 +1,23 @@
-# SAFARI: Target-Adaptive Search over Functional Regions for Zero-Shot Object Navigation
+<h1 align="center">SAFARI: Target-Adaptive Search over Functional Regions for Zero-Shot Object Navigation</h1>
 
-**Accepted to AAAI 2027 (Main Technical Track)**
+<p align="center">
+  <strong><em>AAAI 2027 · Main Technical Track</em></strong><br>
+  <a href="https://github.com/Kaibooo">Kaibo&nbsp;Jin</a><sup>1*</sup>,
+  Yun&nbsp;Pei<sup>2*</sup>,
+  <a href="https://reckozmh.github.io/">Minghang&nbsp;Zhu</a><sup>1*</sup>,
+  Yuxin&nbsp;Guo<sup>1</sup>,
+  Qibin&nbsp;Hu<sup>2</sup>,
+  <a href="https://minglin-chen.github.io/">Minglin&nbsp;Chen</a><sup>2</sup>,
+  <a href="https://aosheng1996.github.io/">Sheng&nbsp;Ao</a><sup>1†</sup><br>
+  <sup>1</sup>&nbsp;Xiamen&nbsp;University &nbsp; <sup>2</sup>&nbsp;Sun&nbsp;Yat&#8209;sen&nbsp;University<br>
+  <sub>* Equal contribution &nbsp; · &nbsp; † Corresponding author</sub>
+</p>
 
-Kaibo Jin\*, Yun Pei\*, Minghang Zhu\*, Yuxin Guo, Qibin Hu, Minglin Chen, Sheng Ao†
-
-*\* Equal contribution · † Corresponding author*
-
-**[Project page](https://kaibooo.github.io/SAFARI/)** · **[Paper](https://arxiv.org/abs/2612.18237)** · **[Video](https://kaibooo.github.io/SAFARI/#video)**
+<p align="center">
+  <a href="https://kaibooo.github.io/SAFARI/"><img alt="SAFARI project page" src="https://img.shields.io/badge/Project-SAFARI-1868ad"></a>
+  <a href="https://arxiv.org/abs/2612.18237"><img alt="Paper on arXiv" src="https://img.shields.io/badge/Paper-arXiv-b33537"></a>
+  <a href="https://kaibooo.github.io/SAFARI/#video"><img alt="Demo video" src="https://img.shields.io/badge/Video-Demo-147563"></a>
+</p>
 
 [![A robot searches a home for a bed. The rooms light up as it sees them.](https://kaibooo.github.io/SAFARI/media/share.jpg)](https://kaibooo.github.io/SAFARI/)
 
