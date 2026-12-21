@@ -1,0 +1,8 @@
+# SAFARI frontier-exhaustion viewpoints, called like
+# /safari/decision. They replace the list held so far, an empty list clears it. The planner only
+# holds them, and re-observes them in order once all frontiers, masked ones included, are
+# exhausted; the commitment, the re-observe task and the current plan stay as they are.
+int32 step
+SafariViewpoint[] viewpoints
+---
+bool accepted

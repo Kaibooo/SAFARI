@@ -1,0 +1,4 @@
+# ovon_val_unseen smoke: first 3 of a stratified (scene, category) order, sorted by scene
+7MXmsvcQjpJ:80  # microwave
+BAbdmeyTvMZ:2  # picture
+MHPLjHsuG27:31  # staircase handrail

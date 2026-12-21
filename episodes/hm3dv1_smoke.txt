@@ -1,0 +1,2 @@
+# hm3dv1 smoke: first 1 of a stratified (scene, category) order, sorted by scene
+5cdEh9F2hJL:7  # chair

@@ -1,0 +1,6 @@
+numpy==1.23.5
+numba==0.60.0
+setuptools==69.2.0
+# For LAVIS on Python 3.9: newer spacy has no wheels, and spacy 3.5 needs pydantic 1
+spacy==3.5.4
+pydantic==1.10.26

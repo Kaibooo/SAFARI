@@ -1,0 +1,64 @@
+defaults:
+  - /benchmark/nav/objectnav:
+      - objectnav_hm3d
+  - _self_
+
+habitat_baselines:
+  evaluate: True
+  force_torch_single_threaded: True
+
+habitat:
+  dataset:
+    split: val_unseen
+    data_path: data/datasets/ovon/hm3d/val_unseen/val_unseen_hard.json.gz
+  environment:
+    max_episode_steps: 500
+    iterator_options:
+      cycle: false
+      shuffle: false
+      max_scene_repeat_steps: 10000000
+  task:
+    lab_sensors:
+      gps_sensor:
+        type: GPSSensor
+        dimensionality: 3
+    measurements:
+      success:
+        success_distance: 1.0
+  simulator:
+    habitat_sim_v0:
+      allow_sliding: false
+    forward_step_size: 0.25
+    turn_angle: 30
+    agents:
+      main_agent:
+        radius: 0.18
+        sim_sensors:
+          depth_sensor:
+            min_depth: 0.0
+            max_depth: 5.0
+            normalize_depth: true
+
+llm:
+  llm_answer_path: llm/answers/llm_answer_ovon_val_unseen.txt
+  llm_response_path: llm/answers/llm_response_list.txt
+  llm_client:
+    llm_client: ollama
+    ollama: "qwen3:8b"
+
+record_file_name: "record.txt"
+continue_file_name: "continue.txt"
+need_video: false
+video_output_path: "videos/test_ovon_val_unseen"
+test_epi_num: -1
+# Optional file of episode keys <scene>:<index in scene> to evaluate, in order
+episode_list: ""
+
+# full is SAFARI; off is the baseline (ApexNav with SAM3); base builds persistent instances,
+# functional regions and region snapshots without acting on them; no_mask, no_reobserve,
+# proximity and exhaustive are ablations (safari/runtime.py)
+safari:
+  mode: "full"
+  # explore(f) on a frontier other than the highest-ranked unmasked one commits to it;
+  # false leaves the frontier to the base policy
+  commit_explore: true

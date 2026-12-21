@@ -1,0 +1,24 @@
+# ROS Noetic from RoboStack: builds the planner, runs the ROS master and the planner
+name: ros
+channels:
+  - robostack-noetic
+  - conda-forge
+dependencies:
+  - python=3.11
+  - ros-noetic-ros-base
+  - ros-noetic-common-msgs
+  - ros-noetic-cv-bridge
+  - ros-noetic-tf
+  - ros-noetic-pcl-ros
+  - ros-noetic-pcl-conversions
+  - ros-noetic-cmake-modules
+  - empy=3.3.4  # genmsg needs empy 3
+  # gcc 15 and cmake 4 do not build the planner's older C++ and CMake files
+  - gcc_linux-64=13
+  - gxx_linux-64=13
+  - cmake=3.31
+  - make
+  - pkg-config
+  - eigen
+  - ompl
+  - osqp-eigen

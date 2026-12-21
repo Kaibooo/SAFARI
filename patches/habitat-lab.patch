@@ -1,0 +1,91 @@
+Load HM3D-OVON episodes as ObjectNav-v1 (habitat-lab v0.3.1): the category ids are built from
+the episodes, and the fields OVON adds to an episode go to its info.
+
+diff --git a/habitat-lab/habitat/datasets/object_nav/object_nav_dataset.py b/habitat-lab/habitat/datasets/object_nav/object_nav_dataset.py
+index 66ae479a7..f1e00987b 100644
+--- a/habitat-lab/habitat/datasets/object_nav/object_nav_dataset.py
++++ b/habitat-lab/habitat/datasets/object_nav/object_nav_dataset.py
+@@ -73,6 +73,8 @@ class ObjectNavDatasetV1(PointNavDatasetV1):
+ 
+     def __init__(self, config: Optional["DictConfig"] = None) -> None:
+         self.goals_by_category = {}
++        self.category_to_task_category_id = {}
++        self.category_to_scene_annotation_category_id = {}
+         super().__init__(config)
+         self.episodes = list(self.episodes)
+ 
+@@ -94,21 +96,38 @@ class ObjectNavDatasetV1(PointNavDatasetV1):
+         if CONTENT_SCENES_PATH_FIELD in deserialized:
+             self.content_scenes_path = deserialized[CONTENT_SCENES_PATH_FIELD]
+ 
+-        if "category_to_task_category_id" in deserialized:
++        if deserialized.get("category_to_task_category_id"):
+             self.category_to_task_category_id = deserialized[
+                 "category_to_task_category_id"
+             ]
+ 
+-        if "category_to_scene_annotation_category_id" in deserialized:
++        if deserialized.get("category_to_scene_annotation_category_id"):
+             self.category_to_scene_annotation_category_id = deserialized[
+                 "category_to_scene_annotation_category_id"
+             ]
+ 
+-        if "category_to_mp3d_category_id" in deserialized:
++        if deserialized.get("category_to_mp3d_category_id"):
+             self.category_to_scene_annotation_category_id = deserialized[
+                 "category_to_mp3d_category_id"
+             ]
+ 
++        if len(deserialized["episodes"]) == 0:
++            return
++
++        for category in sorted(
++            {
++                str(episode.get("object_category"))
++                for episode in deserialized["episodes"]
++                if episode.get("object_category") is not None
++            }
++        ):
++            self.category_to_task_category_id.setdefault(
++                category, len(self.category_to_task_category_id)
++            )
++            self.category_to_scene_annotation_category_id.setdefault(
++                category, len(self.category_to_scene_annotation_category_id)
++            )
++
+         assert len(self.category_to_task_category_id) == len(
+             self.category_to_scene_annotation_category_id
+         )
+@@ -117,16 +136,29 @@ class ObjectNavDatasetV1(PointNavDatasetV1):
+             self.category_to_scene_annotation_category_id.keys()
+         ), "category_to_task and category_to_mp3d must have the same keys"
+ 
+-        if len(deserialized["episodes"]) == 0:
+-            return
+-
+         if "goals_by_category" not in deserialized:
+             deserialized = self.dedup_goals(deserialized)
+ 
+         for k, v in deserialized["goals_by_category"].items():
+             self.goals_by_category[k] = [self.__deserialize_goal(g) for g in v]
+ 
++        valid_episode_fields = {
++            field.name
++            for field in ObjectGoalNavEpisode.__attrs_attrs__
++            if field.init
++        }
+         for i, episode in enumerate(deserialized["episodes"]):
++            episode = dict(episode)
++            extra_episode_fields = {
++                key: episode.pop(key)
++                for key in list(episode.keys())
++                if key not in valid_episode_fields
++            }
++            if extra_episode_fields:
++                episode_info = dict(episode.get("info") or {})
++                episode_info["ovon_extra_fields"] = extra_episode_fields
++                episode["info"] = episode_info
++
+             episode = ObjectGoalNavEpisode(**episode)
+             episode.episode_id = str(i)
+ 

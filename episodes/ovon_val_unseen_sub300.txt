@@ -1,0 +1,301 @@
+# ovon_val_unseen sub300: first 300 of a stratified (scene, category) order, sorted by scene
+4ok3usBNeis:1  # freezer
+4ok3usBNeis:12  # refrigerator
+4ok3usBNeis:20  # dresser
+4ok3usBNeis:32  # blinds
+4ok3usBNeis:43  # picture
+4ok3usBNeis:46  # carpet
+4ok3usBNeis:52  # boiler
+4ok3usBNeis:74  # staircase handrail
+4ok3usBNeis:84  # stair
+4ok3usBNeis:90  # pillow
+4ok3usBNeis:101  # dishwasher
+4ok3usBNeis:119  # mirror
+5cdEh9F2hJL:5  # picture
+5cdEh9F2hJL:13  # mirror
+5cdEh9F2hJL:22  # calendar
+5cdEh9F2hJL:27  # hanging clothes
+5cdEh9F2hJL:33  # rug
+5cdEh9F2hJL:47  # pillow
+5cdEh9F2hJL:52  # flower vase
+5cdEh9F2hJL:71  # flowerpot
+5cdEh9F2hJL:77  # carpet
+5cdEh9F2hJL:86  # refrigerator
+5cdEh9F2hJL:103  # plant
+5cdEh9F2hJL:106  # island
+6s7QHgap2fW:2  # radiator
+6s7QHgap2fW:20  # stair
+6s7QHgap2fW:31  # photo mount
+6s7QHgap2fW:38  # book
+6s7QHgap2fW:46  # window glass
+6s7QHgap2fW:51  # parapet
+6s7QHgap2fW:66  # microwave
+6s7QHgap2fW:77  # mirror
+6s7QHgap2fW:81  # dishwasher
+6s7QHgap2fW:92  # glass
+7MXmsvcQjpJ:6  # picture
+7MXmsvcQjpJ:14  # pillow
+7MXmsvcQjpJ:28  # vase
+7MXmsvcQjpJ:34  # mirror
+7MXmsvcQjpJ:45  # stair
+7MXmsvcQjpJ:54  # flowerpot
+7MXmsvcQjpJ:62  # guitar
+7MXmsvcQjpJ:69  # refrigerator
+7MXmsvcQjpJ:76  # dishwasher
+7MXmsvcQjpJ:80  # microwave
+7MXmsvcQjpJ:101  # coffee machine
+7MXmsvcQjpJ:105  # piano
+7MXmsvcQjpJ:112  # rug
+7MXmsvcQjpJ:121  # staircase handrail
+BAbdmeyTvMZ:2  # picture
+BAbdmeyTvMZ:9  # rug
+BAbdmeyTvMZ:27  # pillow
+BAbdmeyTvMZ:42  # hanging clothes
+BAbdmeyTvMZ:49  # handrail
+BAbdmeyTvMZ:58  # dishwasher
+CrMo8WxCyVb:1  # picture
+CrMo8WxCyVb:12  # mirror
+CrMo8WxCyVb:16  # clothes hanger rod
+CrMo8WxCyVb:33  # dresser
+CrMo8WxCyVb:45  # flower vase
+CrMo8WxCyVb:52  # microwave
+CrMo8WxCyVb:60  # blinds
+CrMo8WxCyVb:69  # refrigerator
+CrMo8WxCyVb:78  # stair
+CrMo8WxCyVb:89  # pillow
+DYehNKdT76V:7  # picture
+DYehNKdT76V:13  # mirror
+DYehNKdT76V:30  # stair
+DYehNKdT76V:41  # pillow
+DYehNKdT76V:56  # microwave
+Dd4bFSTQ8gi:4  # rug
+Dd4bFSTQ8gi:8  # flower vase
+Dd4bFSTQ8gi:45  # flowerpot
+Dd4bFSTQ8gi:51  # carpet
+Dd4bFSTQ8gi:59  # refrigerator
+Dd4bFSTQ8gi:64  # dishwasher
+GLAQ4DNUx5U:1  # decorative plant
+GLAQ4DNUx5U:11  # flowerpot
+GLAQ4DNUx5U:25  # exercise bike
+GLAQ4DNUx5U:35  # mirror
+GLAQ4DNUx5U:54  # blinds
+GLAQ4DNUx5U:62  # stair
+HY1NcmCgn3n:13  # decorative plant
+HY1NcmCgn3n:18  # statue
+LT9Jq6dN3Ea:6  # carpet
+LT9Jq6dN3Ea:15  # picture
+LT9Jq6dN3Ea:21  # flower vase
+LT9Jq6dN3Ea:28  # rug
+LT9Jq6dN3Ea:33  # pillow
+LT9Jq6dN3Ea:46  # mirror
+LT9Jq6dN3Ea:53  # stair
+LT9Jq6dN3Ea:57  # speaker
+LT9Jq6dN3Ea:67  # flowerpot
+LT9Jq6dN3Ea:73  # refrigerator
+LT9Jq6dN3Ea:85  # microwave
+LT9Jq6dN3Ea:91  # dishwasher
+MHPLjHsuG27:1  # picture
+MHPLjHsuG27:11  # mirror
+MHPLjHsuG27:31  # staircase handrail
+MHPLjHsuG27:38  # parapet
+MHPLjHsuG27:46  # pillow
+Nfvxx8J5NCo:4  # picture
+Nfvxx8J5NCo:12  # carpet
+Nfvxx8J5NCo:18  # microwave
+Nfvxx8J5NCo:33  # coffee machine
+Nfvxx8J5NCo:44  # dishwasher
+QaLdnwvtxbs:0  # ottoman
+QaLdnwvtxbs:9  # mirror
+QaLdnwvtxbs:24  # picture
+TEEsavR23oF:3  # nightstand
+TEEsavR23oF:16  # picture
+TEEsavR23oF:39  # coffee machine
+TEEsavR23oF:45  # microwave
+TEEsavR23oF:48  # dishwasher
+TEEsavR23oF:56  # dresser
+TEEsavR23oF:70  # pillow
+TEEsavR23oF:78  # mirror
+TEEsavR23oF:80  # clothes hanger rod
+VBzV5z6i1WS:7  # mirror
+VBzV5z6i1WS:12  # dresser
+VBzV5z6i1WS:23  # picture
+VBzV5z6i1WS:28  # piano
+VBzV5z6i1WS:41  # plant
+VBzV5z6i1WS:42  # refrigerator
+VBzV5z6i1WS:55  # microwave
+VBzV5z6i1WS:64  # shower glass
+XB4GS9ShBRE:0  # pillow
+XB4GS9ShBRE:19  # mirror
+XB4GS9ShBRE:37  # photo
+XB4GS9ShBRE:46  # stair
+XB4GS9ShBRE:48  # blinds
+XB4GS9ShBRE:57  # refrigerator
+XB4GS9ShBRE:70  # microwave
+XB4GS9ShBRE:83  # dresser
+XB4GS9ShBRE:93  # printer
+XB4GS9ShBRE:102  # exercise bike
+a8BtkwhxdRV:7  # mirror
+a8BtkwhxdRV:14  # radiator
+a8BtkwhxdRV:23  # nightstand
+a8BtkwhxdRV:27  # dresser
+a8BtkwhxdRV:33  # pillow
+a8BtkwhxdRV:46  # plant
+a8BtkwhxdRV:55  # staircase handrail
+a8BtkwhxdRV:60  # stair
+a8BtkwhxdRV:68  # vase
+bCPU9suPUw9:7  # blinds
+bCPU9suPUw9:15  # pillow
+bCPU9suPUw9:24  # dresser
+bCPU9suPUw9:34  # stair
+bCPU9suPUw9:46  # refrigerator
+bCPU9suPUw9:55  # rug
+bxsVRursffK:7  # hanging clothes
+bxsVRursffK:15  # clothes hanger rod
+bxsVRursffK:18  # picture
+bxsVRursffK:31  # book
+bxsVRursffK:35  # blinds
+bxsVRursffK:46  # handrail
+bxsVRursffK:55  # pillow
+bxsVRursffK:61  # nightstand
+bxsVRursffK:67  # stair
+bxsVRursffK:77  # decorative plant
+bxsVRursffK:83  # mirror
+bxsVRursffK:97  # refrigerator
+bxsVRursffK:102  # microwave
+bxsVRursffK:111  # dishwasher
+bxsVRursffK:120  # carpet
+cvZr5TUy5C5:3  # picture
+cvZr5TUy5C5:9  # statue
+cvZr5TUy5C5:19  # pillow
+cvZr5TUy5C5:30  # stair
+cvZr5TUy5C5:41  # calendar
+cvZr5TUy5C5:52  # refrigerator
+cvZr5TUy5C5:62  # microwave
+cvZr5TUy5C5:69  # mirror
+cvZr5TUy5C5:83  # printer
+cvZr5TUy5C5:92  # carpet
+cvZr5TUy5C5:100  # plant
+cvZr5TUy5C5:111  # vase
+eF36g7L6Z9M:6  # microwave
+eF36g7L6Z9M:17  # picture
+eF36g7L6Z9M:32  # pillow
+eF36g7L6Z9M:37  # ottoman
+eF36g7L6Z9M:50  # stair
+eF36g7L6Z9M:58  # refrigerator
+eF36g7L6Z9M:68  # carpet
+h1zeeAwLh9Z:4  # decorative plant
+h1zeeAwLh9Z:10  # mirror
+h1zeeAwLh9Z:20  # pillow
+h1zeeAwLh9Z:27  # rug
+h1zeeAwLh9Z:35  # calendar
+h1zeeAwLh9Z:42  # dishwasher
+h1zeeAwLh9Z:58  # window glass
+h1zeeAwLh9Z:62  # microwave
+h1zeeAwLh9Z:74  # refrigerator
+h1zeeAwLh9Z:87  # flowerpot
+h1zeeAwLh9Z:99  # piano
+k1cupFYWXJ6:3  # carpet
+k1cupFYWXJ6:12  # decorative plant
+k1cupFYWXJ6:21  # picture
+k1cupFYWXJ6:31  # radiator
+mL8ThkuaVTM:5  # picture
+mL8ThkuaVTM:11  # pillow
+mL8ThkuaVTM:24  # mirror
+mL8ThkuaVTM:35  # stair
+mL8ThkuaVTM:47  # microwave
+mL8ThkuaVTM:51  # refrigerator
+mv2HUxq3B53:7  # vase
+mv2HUxq3B53:9  # picture
+mv2HUxq3B53:26  # refrigerator
+mv2HUxq3B53:35  # dishwasher
+mv2HUxq3B53:46  # carpet
+mv2HUxq3B53:54  # mirror
+mv2HUxq3B53:58  # pillow
+mv2HUxq3B53:67  # flower vase
+mv2HUxq3B53:75  # shower glass
+p53SfW6mjZe:1  # carpet
+p53SfW6mjZe:14  # statue
+p53SfW6mjZe:25  # stair
+p53SfW6mjZe:34  # dresser
+p53SfW6mjZe:45  # hanger
+p53SfW6mjZe:49  # mirror
+p53SfW6mjZe:63  # refrigerator
+p53SfW6mjZe:73  # book
+p53SfW6mjZe:102  # bedframe
+q3zU7Yy5E5s:0  # window glass
+q3zU7Yy5E5s:8  # picture
+q3zU7Yy5E5s:24  # rug
+q3zU7Yy5E5s:48  # mirror
+q3zU7Yy5E5s:51  # stair
+q5QZSEeHe5g:3  # picture
+q5QZSEeHe5g:9  # mirror
+q5QZSEeHe5g:21  # pillow
+q5QZSEeHe5g:30  # photo
+q5QZSEeHe5g:42  # hanger
+q5QZSEeHe5g:52  # book
+q5QZSEeHe5g:54  # plant
+q5QZSEeHe5g:68  # rug
+q5QZSEeHe5g:78  # calendar
+q5QZSEeHe5g:81  # refrigerator
+q5QZSEeHe5g:93  # dishwasher
+q5QZSEeHe5g:102  # handrail
+q5QZSEeHe5g:107  # stair
+q5QZSEeHe5g:118  # exercise bike
+qyAac8rV8Zk:5  # picture
+qyAac8rV8Zk:13  # mirror
+qyAac8rV8Zk:23  # dresser
+qyAac8rV8Zk:28  # microwave
+qyAac8rV8Zk:47  # dishwasher
+qyAac8rV8Zk:55  # refrigerator
+qyAac8rV8Zk:60  # stair
+svBbv1Pavdk:15  # pillow
+svBbv1Pavdk:23  # plant
+svBbv1Pavdk:33  # flower vase
+svBbv1Pavdk:49  # refrigerator
+svBbv1Pavdk:63  # dishwasher
+wcojb4TFT35:6  # pillow
+wcojb4TFT35:20  # mirror
+wcojb4TFT35:38  # book
+wcojb4TFT35:41  # decorative plant
+wcojb4TFT35:53  # piano
+wcojb4TFT35:61  # hanger
+wcojb4TFT35:67  # refrigerator
+wcojb4TFT35:96  # christmas tree
+wcojb4TFT35:110  # stair
+wcojb4TFT35:120  # rug
+wcojb4TFT35:128  # hanging clothes
+y9hTuugGdiq:2  # plant
+y9hTuugGdiq:17  # picture
+y9hTuugGdiq:30  # vase
+y9hTuugGdiq:32  # mirror
+y9hTuugGdiq:44  # hanger
+y9hTuugGdiq:48  # stair
+y9hTuugGdiq:62  # blinds
+y9hTuugGdiq:67  # statue
+y9hTuugGdiq:76  # freezer
+y9hTuugGdiq:85  # refrigerator
+y9hTuugGdiq:88  # dishwasher
+y9hTuugGdiq:101  # pillow
+yr17PDCnDDW:4  # plant
+yr17PDCnDDW:10  # microwave
+yr17PDCnDDW:23  # picture
+yr17PDCnDDW:31  # vase
+yr17PDCnDDW:35  # stair
+yr17PDCnDDW:43  # handrail
+ziup5kvtCCR:4  # mirror
+ziup5kvtCCR:15  # christmas tree
+ziup5kvtCCR:20  # plant
+ziup5kvtCCR:34  # blinds
+ziup5kvtCCR:46  # microwave
+ziup5kvtCCR:52  # dishwasher
+ziup5kvtCCR:77  # pillow
+zt1RVoi7PcG:10  # book
+zt1RVoi7PcG:16  # mirror
+zt1RVoi7PcG:38  # rug
+zt1RVoi7PcG:42  # blinds
+zt1RVoi7PcG:58  # staircase handrail
+zt1RVoi7PcG:66  # stair
+zt1RVoi7PcG:79  # footstool
+zt1RVoi7PcG:85  # microwave
+zt1RVoi7PcG:95  # refrigerator
+zt1RVoi7PcG:100  # photo

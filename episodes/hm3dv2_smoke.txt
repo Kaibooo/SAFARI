@@ -1,0 +1,4 @@
+# hm3dv2 smoke: first 3 of a stratified (scene, category) order, sorted by scene
+CrMo8WxCyVb:26  # chair
+MHPLjHsuG27:25  # bed
+cvZr5TUy5C5:24  # plant

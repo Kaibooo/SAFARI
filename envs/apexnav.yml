@@ -1,0 +1,24 @@
+# Habitat and the evaluation, with the ROS Python client; the pip packages are in setup.sh
+name: apexnav
+channels:
+  - robostack-staging
+  - conda-forge
+  - aihabitat
+dependencies:
+  - python=3.9
+  - aihabitat::habitat-sim=0.3.1=py3.9_headless_bullet_linux_3d6d67d6deae4ab2472cc84df7a3cef1503f606d
+  - numpy=1.23.5
+  - numba=0.60.0
+  # Unpinned, the solver takes very old versions of these two, and that ffmpeg does not run
+  - ffmpeg=5.1.0
+  - matplotlib=3.9.4
+  - ros-noetic-rospy
+  - ros-noetic-std-msgs
+  - ros-noetic-geometry-msgs
+  - ros-noetic-sensor-msgs
+  - ros-noetic-nav-msgs
+  - ros-noetic-visualization-msgs
+  - ros-noetic-tf
+  - ros-noetic-message-filters
+  - ros-noetic-rosbag
+  - pip

@@ -1,0 +1,21 @@
+# State of every planner grid cell in a rectangle of the world frame (SAFARI).
+# Rectangle corners in metres; it is clipped to the map.
+float64 x_min
+float64 y_min
+float64 x_max
+float64 y_max
+---
+uint8 FREE=0      # free and outside the inflation of obstacles: the only state A* passes
+uint8 OCCUPIED=1
+uint8 INFLATED=2  # within the obstacle inflation radius, not occupied
+uint8 UNKNOWN=3
+
+# Stamp of the last depth frame applied to the map
+time stamp
+# Grid index of the first cell and the cell counts along x and y
+int32 x0
+int32 y0
+int32 nx
+int32 ny
+# nx * ny states; cell (x0 + i, y0 + j) is cells[i * ny + j]
+uint8[] cells

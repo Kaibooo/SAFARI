@@ -1,0 +1,21 @@
+# A SAFARI decision. Habitat calls it after publishing the
+# observation of a step and before ACTION_FINISH, so the planner applies it before planning on
+# that observation. Every decision replaces the commitment or re-observe task, unless keep_task.
+# Habitat step of the observation it is issued with; must equal the planner's next round
+int32 step
+# Region whose mask set mask_ids replaces; -1 leaves the masks unchanged
+int32 region_id
+int32[] mask_ids
+# Frontier to commit to; -1 for none
+int32 commit_id
+# Re-observe viewpoint in the world frame (m, rad); used when reobserve is set
+bool reobserve
+float64 viewpoint_x
+float64 viewpoint_y
+float64 viewpoint_yaw
+# Only replace the mask set of region_id: the commitment or re-observe task and the plan of the
+# round stay as they are (no forced replan). For the masks of a region that ended. Rejected with
+# a commitment or a re-observation.
+bool keep_task
+---
+bool accepted
